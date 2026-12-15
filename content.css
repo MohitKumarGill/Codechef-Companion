@@ -81,6 +81,18 @@
   letter-spacing: 0.02em;
 }
 .cc-body button.cc-gpt:hover { background: linear-gradient(135deg, #0e8c6d, #0a6b53); border-color: #0a6b53; }
+.cc-body button.cc-claude {
+  background: linear-gradient(135deg, #d97757, #c6613f);
+  border-color: #c6613f; color: #fff; font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.cc-body button.cc-claude:hover { background: linear-gradient(135deg, #c6613f, #b4532f); border-color: #b4532f; }
+.cc-body button.cc-gemini {
+  background: linear-gradient(135deg, #4b8bf5, #3b76e1);
+  border-color: #3b76e1; color: #fff; font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.cc-body button.cc-gemini:hover { background: linear-gradient(135deg, #3b76e1, #2f66c7); border-color: #2f66c7; }
 
 .cc-body button[data-cc^="search-"] {
   background: #eff6ff; border-color: #bfdbfe;

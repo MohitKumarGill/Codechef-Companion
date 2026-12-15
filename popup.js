@@ -36,6 +36,22 @@ $("#ask-chatgpt").onclick = async () => {
   } catch (e) { flash(e.message, true); }
 };
 
+$("#ask-claude").onclick = async () => {
+  try {
+    const r = await sendToTab({ type: "CC_ASK_CLAUDE" });
+    if (r && r.ok === false) throw new Error(r.error || "Failed");
+    flash("Opened Claude — press Enter there.");
+  } catch (e) { flash(e.message, true); }
+};
+
+$("#ask-gemini").onclick = async () => {
+  try {
+    const r = await sendToTab({ type: "CC_ASK_GEMINI" });
+    if (r && r.ok === false) throw new Error(r.error || "Failed");
+    flash("Opened Gemini — prompt copied, paste it there.");
+  } catch (e) { flash(e.message, true); }
+};
+
 $("#paste-clipboard").onclick = async () => {
   try {
     const r = await sendToTab({ type: "CC_PASTE_CLIPBOARD" });

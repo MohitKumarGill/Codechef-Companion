@@ -33,9 +33,7 @@ The extension contacts **one** third-party service, and only under these exact c
 
 2. **Nothing else** leaves your machine.
 
-The "Ask ChatGPT" button in **web mode** (the default) simply opens
-`https://chatgpt.com/?q=<prompt>` in a new tab. No data is sent by the extension itself —
-your browser's normal navigation applies.
+The **Ask ChatGPT / Ask Claude / Ask Gemini** buttons in **web mode** (the default) simply open the chosen site in a new tab (`chatgpt.com` / `claude.ai` with the prompt in the URL; for Gemini the prompt is copied to your clipboard and `gemini.google.com` is opened). No data is sent by the extension itself — your browser's normal navigation applies.
 
 ## What the extension does NOT do
 

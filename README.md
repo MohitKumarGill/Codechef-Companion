@@ -50,10 +50,12 @@ On a problem page, click **📋 Copy everything** in the floating toolbar. The p
 4. Click **Save changes** (or click outside the box — autosave fires on blur).
 5. Later, on the same CodeChef problem, click **📥 Paste to CodeChef** or use the toolbar's **📋 Paste clipboard → editor** after copying from the Library.
 
-### Ask ChatGPT
+### Ask AI (ChatGPT / Claude / Gemini)
 
-- **Default (no key):** click **🤖 Ask ChatGPT** (or `Ctrl+Shift+G`). A new tab opens at `chatgpt.com` with the problem pre-loaded. Press Enter there, copy the code, paste it back with 📋.
-- **API mode (optional):** open **Settings** (⚙️ in the popup, or Extension → Options), enable "Use OpenAI API directly", paste your `sk-...` key, and pick a model. Clicking 🤖 will then fetch the solution and inject it automatically. **Costs money** (~$0.001–$0.01 per problem on `gpt-4o-mini`).
+- **ChatGPT (no key, default):** click **🤖 Ask ChatGPT** (or `Ctrl+Shift+G`). A new tab opens at `chatgpt.com` with the problem pre-loaded. Press Enter there, copy the code, paste it back with 📋.
+- **Claude (no key):** click **🧠 Ask Claude**. Opens `claude.ai` with the prompt pre-filled — press Enter, then copy the code back.
+- **Gemini (no key):** click **✨ Ask Gemini**. Copies the prompt to your clipboard and opens Gemini — paste the prompt there (Gemini has no reliable URL prefill).
+- **API mode (ChatGPT only, optional):** open **Settings** (⚙️ in the popup, or Extension → Options), enable "Use OpenAI API directly", paste your `sk-...` key, and pick a model. Clicking 🤖 Ask ChatGPT will then fetch the solution and inject it automatically. **Costs money** (~$0.001–$0.01 per problem on `gpt-4o-mini`).
 
 ### Download a bundle
 

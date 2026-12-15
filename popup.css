@@ -29,6 +29,10 @@ h1 { font-size: 14px; margin: 0; font-weight: 600; }
 .actions button.accent:hover { background: #059669; border-color: #059669; }
 .actions button.gpt { background: #10a37f; color: #fff; border-color: #10a37f; font-weight: 700; }
 .actions button.gpt:hover { background: #0e8c6d; }
+.actions button.claude { background: #c6613f; color: #fff; border-color: #c6613f; font-weight: 700; }
+.actions button.claude:hover { background: #b4532f; }
+.actions button.gemini { background: #3b76e1; color: #fff; border-color: #3b76e1; font-weight: 700; }
+.actions button.gemini:hover { background: #2f66c7; }
 
 .hint { padding: 0 12px 8px; }
 .hint p { margin: 0; font-size: 11px; color: #6b7280; }

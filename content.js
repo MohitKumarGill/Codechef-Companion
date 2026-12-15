@@ -335,6 +335,30 @@
     return { ok: true, mode: "web", url };
   }
 
+  async function askClaude() {
+    const p = scrapeProblem();
+    if (!p.statement || p.statement.length < 40) {
+      throw new Error("Could not scrape a statement from this page. Scroll to load it, then retry.");
+    }
+    const lang = await probeEditorLanguage();
+    const prompt = buildChatGPTPrompt(p, lang, 2500);
+    const url = "https://claude.ai/new?q=" + encodeURIComponent(prompt);
+    openTab(url);
+    return { ok: true, mode: "web", url };
+  }
+
+  async function askGemini() {
+    const p = scrapeProblem();
+    if (!p.statement || p.statement.length < 40) {
+      throw new Error("Could not scrape a statement from this page. Scroll to load it, then retry.");
+    }
+    const lang = await probeEditorLanguage();
+    const prompt = buildChatGPTPrompt(p, lang, 2500);
+    try { await navigator.clipboard.writeText(prompt); } catch {}
+    openTab("https://gemini.google.com/app");
+    return { ok: true, mode: "web" };
+  }
+
   // ---------- Draggable toolbar ----------
   function applyPosition(bar, pos) {
     if (!pos || typeof pos.left !== "number" || typeof pos.top !== "number") return;
@@ -435,6 +459,8 @@
       </div>
       <div class="cc-body">
         <button data-cc="ask-chatgpt" class="cc-gpt">🤖 Ask ChatGPT</button>
+        <button data-cc="ask-claude" class="cc-claude">🧠 Ask Claude</button>
+        <button data-cc="ask-gemini" class="cc-gemini">✨ Ask Gemini</button>
         <button data-cc="auto-paste" class="cc-auto">⚡ Auto-paste (my solutions)</button>
         <button data-cc="paste-clipboard" class="cc-paste">📋 Paste clipboard → editor</button>
 
@@ -488,6 +514,18 @@
           const r = await askChatGPT();
           if (r.mode === "web") flash("Opened ChatGPT with prompt — press Enter there, then copy code back");
           else flash(`AI pasted directly (${r.model})`);
+          return;
+        }
+        if (action === "ask-claude") {
+          flash("Preparing prompt…");
+          await askClaude();
+          flash("Opened Claude with prompt — press Enter there, then copy code back");
+          return;
+        }
+        if (action === "ask-gemini") {
+          flash("Preparing prompt…");
+          await askGemini();
+          flash("Opened Gemini — prompt copied, paste it there");
           return;
         }
         if (action === "auto-paste") {
@@ -617,6 +655,28 @@
         try {
           const r = await askChatGPT();
           sendResponse({ ok: true, mode: r.mode, kind: r.kind, model: r.model });
+        } catch (e) {
+          sendResponse({ ok: false, error: String(e.message || e) });
+        }
+      })();
+      return true;
+    }
+    if (msg.type === "CC_ASK_CLAUDE") {
+      (async () => {
+        try {
+          const r = await askClaude();
+          sendResponse({ ok: true, mode: r.mode });
+        } catch (e) {
+          sendResponse({ ok: false, error: String(e.message || e) });
+        }
+      })();
+      return true;
+    }
+    if (msg.type === "CC_ASK_GEMINI") {
+      (async () => {
+        try {
+          const r = await askGemini();
+          sendResponse({ ok: true, mode: r.mode });
         } catch (e) {
           sendResponse({ ok: false, error: String(e.message || e) });
         }
